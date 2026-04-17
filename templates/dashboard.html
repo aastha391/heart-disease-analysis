@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="page-hero-container">
+        <span class="page-tag">DASHBOARD</span>
+        <h1>Heart Disease Dashboard</h1>
+        <p>Browse the dashboard screenshots and move through the visual story using the Next button on the image.</p>
+    </div>
+</section>
+
+<section class="tableau-section">
+    <div class="section-container">
+        <div class="gallery-shell">
+            <div class="gallery-frame">
+                <img id="galleryImage" src="{{ slides[0]['src'] }}" alt="{{ slides[0]['title'] }}">
+                <div class="gallery-overlay">
+                    <button type="button" class="gallery-next" onclick="nextSlide()">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard-info">
+    <div class="section-container">
+        <h2 class="section-title">Dashboard Visualizations</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <i class="fas fa-venus-mars"></i>
+                <h3>Gender vs Heart Disease</h3>
+                <p>Compare heart disease count between male and female patients with breakdown by disease status.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-syringe"></i>
+                <h3>Diabetic vs Stroke</h3>
+                <p>Analyze the correlation between diabetes status, stroke occurrence, and heart disease.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-globe-americas"></i>
+                <h3>Race-wise Heart Disease</h3>
+                <p>Visualize heart disease distribution across American Indian, Asian, Black, Hispanic, White, and Other races.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-smoking"></i>
+                <h3>Smoking & Alcohol Impact</h3>
+                <p>Study how combinations of smoking and alcohol consumption affect heart disease count.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script type="application/json" id="dashboard-slides-data">{{ slides | tojson }}</script>
+<script>
+    const slides = JSON.parse(document.getElementById('dashboard-slides-data').textContent);
+    let currentSlide = 0;
+
+    const galleryImage = document.getElementById('galleryImage');
+
+    function updateSlide() {
+        const slide = slides[currentSlide];
+        galleryImage.src = slide.src;
+        galleryImage.alt = slide.title;
+    }
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        updateSlide();
+    }
+
+    window.nextSlide = nextSlide;
+</script>
+{% endblock %}

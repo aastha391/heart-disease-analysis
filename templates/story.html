@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}Story{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="page-hero-container">
+        <span class="page-tag">STORY</span>
+        <h1>Heart Disease Story</h1>
+        <p>A guided, scene-by-scene exploration of heart disease data covering gender distribution, physical activity, diabetes, smoking impact, and more.</p>
+    </div>
+</section>
+
+<section class="tableau-section">
+    <div class="section-container">
+        <div class="gallery-shell">
+            <div class="gallery-frame">
+                <img id="galleryImage" src="{{ slides[0]['src'] }}" alt="{{ slides[0]['title'] }}">
+                <div class="gallery-overlay">
+                    <button type="button" class="gallery-next" onclick="nextSlide()">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="story-info">
+    <div class="section-container">
+        <h2 class="section-title">Story Scenes</h2>
+        <p class="section-subtitle">Navigate through the following story points</p>
+        <div class="scenes-grid">
+            <div class="scene-card">
+                <div class="scene-number">1</div>
+                <h3>Gender Suffering from Heart Disease</h3>
+                <p>Analyze heart disease distribution between males and females.</p>
+            </div>
+            <div class="scene-card">
+                <div class="scene-number">2</div>
+                <h3>Effect of Physical Activity on Heart Disease</h3>
+                <p>Understand how physical activity levels correlate with heart disease risk.</p>
+            </div>
+            <div class="scene-card">
+                <div class="scene-number">3</div>
+                <h3>Diabetes Affecting Heart Disease</h3>
+                <p>Explore the relationship between diabetic status and heart disease.</p>
+            </div>
+            <div class="scene-card">
+                <div class="scene-number">4</div>
+                <h3>Impact of Smoking and Alcohol on Stroke</h3>
+                <p>Study how smoking and alcohol consumption impact stroke occurrences.</p>
+            </div>
+            <div class="scene-card">
+                <div class="scene-number">5</div>
+                <h3>Ethnicity-wise Heart Disease Count</h3>
+                <p>Compare heart disease prevalence across different ethnic groups.</p>
+            </div>
+            <div class="scene-card">
+                <div class="scene-number">6</div>
+                <h3>People Suffering from Diabetes by Age Category</h3>
+                <p>Analyze diabetes prevalence across different age groups and its link to heart disease.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script type="application/json" id="story-slides-data">{{ slides | tojson }}</script>
+<script>
+    const slides = JSON.parse(document.getElementById('story-slides-data').textContent);
+    let currentSlide = 0;
+
+    const galleryImage = document.getElementById('galleryImage');
+
+    function updateSlide() {
+        const slide = slides[currentSlide];
+        galleryImage.src = slide.src;
+        galleryImage.alt = slide.title;
+    }
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        updateSlide();
+    }
+
+    window.nextSlide = nextSlide;
+</script>
+{% endblock %}
